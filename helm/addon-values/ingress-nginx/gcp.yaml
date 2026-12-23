@@ -1,0 +1,8 @@
+---
+# GCP overlay: use GKE's internal L4 LB (private, VPC-reachable only).
+# https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balancing
+controller:
+  service:
+    annotations:
+      networking.gke.io/load-balancer-type: "Internal"
+      cloud.google.com/l4-rbs: "enabled"

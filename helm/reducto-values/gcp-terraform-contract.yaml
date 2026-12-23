@@ -1,0 +1,8 @@
+---
+# Non-secret shape contract for values injected dynamically by terraform/gcp.
+# CI drift-checks and renders this overlay against the pinned chart so Helm
+# cannot silently discard the service-account Secret used by GCP workloads.
+secretEnv:
+  create: true
+  stringData:
+    GOOGLE_APPLICATION_CREDENTIALS: '{}'

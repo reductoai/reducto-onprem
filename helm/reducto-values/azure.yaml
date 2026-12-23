@@ -1,0 +1,37 @@
+---
+# Azure overlay: AKS application-routing ingress backed by an internal load balancer.
+
+worker:
+  scaling:
+    minReplicaCount: 2
+    maxReplicaCount: 100
+  resources:
+    requests:
+      cpu: "8"
+      memory: 10Gi
+  nodeSelector:
+    worker-type: reducto
+
+ingress:
+  className: "nginx-internal"
+  # Private DNS names cannot use the public ACME flow configured by the other
+  # clouds. Terminate TLS upstream or supply a private-PKI certificate before
+  # enabling this.
+  tls:
+    enabled: false
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-next-upstream: "error timeout http_502"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-tries: "3"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-timeout: "60"
+    nginx.ingress.kubernetes.io/worker-connections: "20000"
+    nginx.ingress.kubernetes.io/limit-rps: "250"
+    nginx.ingress.kubernetes.io/limit-connections: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+
+clickstack:
+  global:
+    storageClassName: managed-csi

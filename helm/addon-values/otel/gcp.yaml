@@ -1,0 +1,3 @@
+---
+# GCP-side OTel collector overlay. Empty — TF-computed pipeline config is
+# merged inline by terraform/gcp/opentelemetry-collector.tf.

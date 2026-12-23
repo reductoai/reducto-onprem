@@ -1,0 +1,3 @@
+---
+# GCP-side cert-manager overlay. No node-pool pinning today because the GKE
+# cluster doesn't expose a dedicated system pool (addons schedule wherever).

@@ -1,0 +1,19 @@
+---
+controller:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 400Mi
+    limits:
+      memory: 400Mi
+
+  watchIngressWithoutClass: false
+
+  ingressClassResource:
+    default: false
+
+  metrics:
+    enabled: true
+    # serviceMonitor.enabled is set per-cloud — on unconditionally for AWS (prometheus
+    # is always installed there), conditional on var.enable_prometheus for GCP.

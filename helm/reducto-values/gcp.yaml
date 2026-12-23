@@ -1,0 +1,33 @@
+---
+# GCP overlay: ingress-nginx with an internal load balancer.
+# Higher worker scaling ceiling and more memory to fit c2d-highcpu-16 node pool.
+
+worker:
+  scaling:
+    minReplicaCount: 5
+    maxReplicaCount: 100
+  resources:
+    requests:
+      cpu: "8"
+      memory: 18Gi
+
+ingress:
+  className: "nginx"
+  tls:
+    enabled: false
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-next-upstream: "error timeout http_502"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-tries: "3"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-timeout: "60"
+    nginx.ingress.kubernetes.io/worker-connections: "20000"
+    nginx.ingress.kubernetes.io/limit-rps: "250"
+    nginx.ingress.kubernetes.io/limit-connections: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+
+clickstack:
+  global:
+    storageClassName: standard-rwo

@@ -1,0 +1,4 @@
+---
+# AWS-specific OTel collector overlay. Empty today — extra pipeline config is
+# composed inline in terraform/aws/opentelemetry-collector.tf because it depends
+# on TF-computed values (auth tokens, otel host).

@@ -1,0 +1,25 @@
+---
+# AWS overlay: ingress-nginx with an internal NLB.
+# Ported from reducto-onprem-infra/values/reducto.yaml and layered over the
+# shared customer-facing values.yaml.
+
+ingress:
+  className: "nginx"
+  tls:
+    enabled: false
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "900"
+    nginx.ingress.kubernetes.io/proxy-next-upstream: "error timeout http_502"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-tries: "3"
+    nginx.ingress.kubernetes.io/proxy-next-upstream-timeout: "60"
+    nginx.ingress.kubernetes.io/worker-connections: "20000"
+    nginx.ingress.kubernetes.io/limit-rps: "250"
+    nginx.ingress.kubernetes.io/limit-connections: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+
+clickstack:
+  global:
+    storageClassName: gp3-topology-aware

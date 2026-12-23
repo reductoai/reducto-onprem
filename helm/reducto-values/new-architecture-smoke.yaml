@@ -1,0 +1,55 @@
+---
+# Small, deterministic new Reducto architecture profile for installation and
+# migration smoke tests. This is not a production sizing recommendation.
+
+auth:
+  secretPath:
+    enabled: true
+    # Create this Secret out of band for smoke tests. Keeping credentials out of
+    # this reusable overlay also makes the authentication boundary explicit.
+    createSecret: false
+    secretName: reducto-auth-secret
+    filename: secret
+
+worker:
+  kedaScaler: false
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: "1"
+      memory: 4Gi
+    limits:
+      memory: 4Gi
+
+# Environment variables and chart keys retain their required upstream names.
+# Renaming them would change application behavior.
+env:
+  WORKER_PROVIDER: STREAQ_LOCAL
+  PARSE_STREAQ_TRAINABLE_ROLLOUT_RATIO: "1.0"
+  PARSE_STREAQ_NON_TRAINABLE_ROLLOUT_RATIO: "1.0"
+  STREAQ_CPU_WORKER_ROLLOUT_PCT: "100"
+  STREAQ_CPU_COMPLETION_TRAINABLE_ROLLOUT_PCT: "100"
+  STREAQ_CPU_COMPLETION_NON_TRAINABLE_ROLLOUT_PCT: "100"
+  INFERENCE_BACKENDS: '["IN_PROCESS"]'
+  CPU_WORKER_CONCURRENCY: "1"
+  CPU_WORKER_POOL_SPARE: "0"
+  STREAQ_GRACE_PERIOD: "450"
+
+inference:
+  enabled: false
+
+streaqWorkers:
+  cpu:
+    enabled: true
+    workerName: cpu
+    useFullImage: true
+    workerCount: 1
+    kedaScaler: false
+    replicaCount: 1
+    terminationGracePeriodSeconds: 600
+    resources:
+      requests:
+        cpu: "4"
+        memory: 10Gi
+      limits:
+        memory: 12Gi

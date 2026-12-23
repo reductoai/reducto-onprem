@@ -1,0 +1,65 @@
+---
+podDisruptionBudget:
+  minAvailable: 1
+
+operator:
+  replicaCount: 2
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - keda-operator
+          topologyKey: "kubernetes.io/hostname"
+
+metricsServer:
+  replicaCount: 2
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - keda-operator-metrics-apiserver
+          topologyKey: "kubernetes.io/hostname"
+
+webhooks:
+  replicaCount: 2
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - keda-admission-webhooks
+          topologyKey: "kubernetes.io/hostname"
+
+resources:
+  operator:
+    limits:
+      cpu: null
+      memory: 200Mi
+    requests:
+      cpu: 500m
+      memory: 200Mi
+  metricServer:
+    limits:
+      cpu: null
+      memory: 100Mi
+    requests:
+      cpu: 500m
+      memory: 100Mi
+  webhooks:
+    limits:
+      cpu: null
+      memory: 100Mi
+    requests:
+      cpu: 500m
+      memory: 100Mi

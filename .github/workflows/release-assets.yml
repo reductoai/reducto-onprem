@@ -1,0 +1,50 @@
+name: Release assets
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-assets-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  package-and-sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - uses: sigstore/cosign-installer@v3
+      - uses: anchore/sbom-action/download-syft@v0
+
+      - name: Build release tarball, checksums, signature, and SBOM
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p dist
+          TARBALL="dist/reducto-onprem-${TAG}.tar.gz"
+          git archive --format=tar.gz --prefix="reducto-onprem-${TAG}/" -o "$TARBALL" HEAD
+
+          syft "dir:." -o "spdx-json=dist/reducto-onprem-${TAG}.spdx.json"
+
+          (
+            cd dist
+            sha256sum "reducto-onprem-${TAG}.tar.gz" "reducto-onprem-${TAG}.spdx.json" > SHA256SUMS
+          )
+
+          cosign sign-blob --yes \
+            --bundle "dist/SHA256SUMS.sigstore.json" \
+            dist/SHA256SUMS
+
+      - name: Upload assets to GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" dist/* --clobber

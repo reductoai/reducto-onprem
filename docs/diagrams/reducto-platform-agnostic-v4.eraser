@@ -1,0 +1,36 @@
+typeface mono
+title General Architecture v4
+// Platform-agnostic Reducto target topology for an on-prem deployment.
+// The legacy worker is omitted from the active path.
+
+User [icon: user]
+
+On-Prem Platform [icon: server] {
+  Kubernetes Cluster [icon: server] {
+    Reducto Namespace [icon: namespace] {
+      Reducto HTTP [icon: package]
+      Reducto Workers [icon: package]
+    }
+
+    Ingress [icon: nginx]
+    KEDA [icon: server]
+    Cluster Autoscaler [icon: server]
+
+    GPU Nodes [icon: server] {
+      GPU Inference Service [icon: server]
+    }
+  }
+
+  PostgreSQL [icon: database]
+  Redis [icon: database]
+  Object Storage [icon: database]
+}
+
+User > Ingress
+Ingress > Reducto HTTP
+Reducto HTTP > KEDA: metrics
+KEDA > Reducto Workers: scaling
+Reducto Namespace > Redis
+Reducto Namespace > PostgreSQL
+Reducto Namespace > Object Storage
+Reducto Namespace --> GPU Inference Service: GPU model inference

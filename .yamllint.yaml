@@ -1,0 +1,23 @@
+---
+extends: default
+
+rules:
+  # `---` document-start is optional; most of our yaml is single-document anyway.
+  document-start: disable
+  line-length:
+    max: 400
+    level: warning
+  comments:
+    min-spaces-from-content: 1
+  truthy:
+    check-keys: false
+  indentation:
+    spaces: 2
+    indent-sequences: consistent
+  braces:
+    max-spaces-inside: 1
+
+ignore: |
+  .terraform/
+  node_modules/
+  site/

@@ -1,0 +1,11 @@
+# Copy to backend.tf and edit to match your state bucket.
+
+terraform {
+  backend "s3" {
+    bucket = "reducto-tfstate-CHANGEME"
+    key    = "reducto.tfstate"
+    region = "us-east-1"
+    # Native S3 state locking; no DynamoDB lock table is required.
+    use_lockfile = true
+  }
+}

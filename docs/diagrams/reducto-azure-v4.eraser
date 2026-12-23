@@ -1,0 +1,53 @@
+typeface mono
+title Azure Architecture v4
+// Reducto target topology for the consolidated Azure installer.
+// The legacy worker is omitted from the active path. Azure GPU support is a
+// target component and remains a provider-parity follow-up in this repository.
+
+User [icon: user]
+
+Azure [icon: azure] {
+  VNet [icon: azure-virtual-networks] {
+    Load Balancer [icon: azure-load-balancer]
+    Private Link Service [icon: azure-private-link-service]
+
+    AKS Cluster [icon: azure-kubernetes-service] {
+      Reducto Namespace [icon: namespace] {
+        Reducto HTTP [icon: package]
+        Reducto Workers [icon: package]
+      }
+
+      GPU Nodes [icon: server] {
+        GPU Inference Service [icon: server]
+      }
+
+      KEDA [icon: server]
+      AKS Cluster Autoscaler [icon: server]
+      Nginx Ingress [icon: nginx]
+    }
+
+    PostgreSQL [icon: azure-database-for-postgresql]
+    Managed Redis [icon: azure-managed-redis]
+  }
+
+  Blob Storage [icon: azure-blob-storage]
+  Computer Vision [icon: azure-computer-vision]
+}
+
+DNS [icon: azure-dns-zones] {
+  Private DNS Zone [icon: azure-dns]
+}
+
+User > Private DNS Zone
+Private DNS Zone -- VNet
+Private DNS Zone > Load Balancer
+Load Balancer > Nginx Ingress
+Load Balancer > Private Link Service
+Nginx Ingress > Reducto HTTP
+Reducto HTTP > KEDA: metrics
+KEDA > Reducto Workers: scaling
+Reducto Namespace > Managed Redis
+Reducto Namespace > PostgreSQL
+Reducto Namespace > Blob Storage
+Reducto Namespace --> GPU Inference Service: GPU model inference
+Reducto Workers > Computer Vision

@@ -1,0 +1,8 @@
+---
+# Optional GCP TLS overlay. Terraform includes this file only when
+# enable_cert_manager is true.
+ingress:
+  tls:
+    enabled: true
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod

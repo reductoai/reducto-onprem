@@ -1,0 +1,6 @@
+# Resources the terraform/azure-platform root may create in a migration plan, one
+# address per line (`*` is a wildcard). scripts/migrate/assert_plan.py fails
+# on any other create. Each entry must be a documented new feature, with the
+# reason in a comment, e.g.
+#   helm_release.example[0]   # new in onprem-infra; see docs/legacy-parity.md
+module.addon_keda.helm_release.keda[0]   # AKS's built-in KEDA is replaced by the KEDA Helm release; see "KEDA settle gate" in docs/migrate-from-legacy.md

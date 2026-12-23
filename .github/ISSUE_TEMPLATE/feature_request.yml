@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement to the on-prem installer or documentation.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to see?
+      description: Describe the use case and desired behavior.
+    validations:
+      required: true

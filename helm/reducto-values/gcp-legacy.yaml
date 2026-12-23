@@ -1,0 +1,29 @@
+---
+# Native GKE path: use GCE's managed internal Ingress and the BackendConfig
+# created by terraform/shared/reducto-release. ingress-nginx is opt-in.
+
+worker:
+  scaling:
+    minReplicaCount: 5
+    maxReplicaCount: 100
+  resources:
+    requests:
+      cpu: "8"
+      memory: 18Gi
+
+http:
+  service:
+    annotations:
+      cloud.google.com/neg: '{"ingress": true}'
+      cloud.google.com/backend-config: '{"ports":{"80":"reducto-backendconfig"}}'
+
+ingress:
+  className: gce-internal
+  annotations:
+    kubernetes.io/ingress.class: gce-internal
+  tls:
+    enabled: false
+
+clickstack:
+  global:
+    storageClassName: standard-rwo

@@ -1,0 +1,8 @@
+---
+# GKE doesn't use the AWS worker-type=system node group or its
+# CriticalAddonsOnly taint. Let the cluster autoscaler place Telegraf on any
+# suitable node while retaining the base pod anti-affinity.
+tolerations: []
+
+affinity:
+  nodeAffinity: null

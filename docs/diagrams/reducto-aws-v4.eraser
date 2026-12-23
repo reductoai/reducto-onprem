@@ -1,0 +1,47 @@
+typeface mono
+title AWS Architecture v4
+// Reducto target topology for the consolidated AWS installer.
+// The legacy worker is omitted from the active path.
+
+User [icon: user]
+
+AWS [icon: aws] {
+  VPC [icon: aws-vpc] {
+    Load Balancer [icon: aws-elb]
+
+    EKS Cluster [icon: aws-eks] {
+      Reducto Namespace [icon: namespace] {
+        Reducto HTTP [icon: package]
+        Reducto Workers [icon: package]
+      }
+
+      GPU Nodes [icon: server] {
+        GPU Inference Service [icon: server]
+      }
+
+      KEDA [icon: server]
+      Karpenter [icon: aws-ec2-auto-scaling]
+      AWS Load Balancer Controller [icon: aws-elastic-load-balancing]
+      Ingress Nginx [icon: nginx]
+    }
+
+    RDS PostgreSQL [icon: aws-rds]
+    ElastiCache [icon: aws-elasticache]
+  }
+
+  S3 [icon: aws-s3]
+  Textract [icon: aws-textract]
+  Bedrock [icon: aws-bedrock]
+}
+
+User > Load Balancer
+Load Balancer > Ingress Nginx
+Ingress Nginx > Reducto HTTP
+Reducto HTTP > KEDA: metrics
+KEDA > Reducto Workers: scaling
+Reducto Namespace > ElastiCache
+Reducto Namespace > RDS PostgreSQL
+Reducto Namespace > S3
+Reducto Namespace --> GPU Inference Service: GPU model inference
+Reducto Workers > Textract
+Reducto Workers > Bedrock

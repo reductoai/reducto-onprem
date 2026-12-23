@@ -1,0 +1,51 @@
+---
+# AWS pins KEDA to a dedicated worker-type=system node via taint + affinity,
+# matching reducto-onprem-infra/values/keda.yaml.
+tolerations:
+  - key: "CriticalAddonsOnly"
+    operator: "Exists"
+    effect: "NoSchedule"
+
+operator:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: worker-type
+                operator: In
+                values:
+                  - system
+
+metricsServer:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: worker-type
+                operator: In
+                values:
+                  - system
+
+webhooks:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: worker-type
+                operator: In
+                values:
+                  - system
+
+resources:
+  operator:
+    requests:
+      cpu: 100m
+  metricServer:
+    requests:
+      cpu: 50m
+  webhooks:
+    requests:
+      cpu: 50m

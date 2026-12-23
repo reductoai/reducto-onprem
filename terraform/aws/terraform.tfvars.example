@@ -1,0 +1,74 @@
+# Required
+reducto_host               = "reducto.yourdomain.com"
+reducto_helm_repo_username = "your-registry-username"
+reducto_helm_repo_password = "your-registry-password"
+slack_webhook_url          = "https://hooks.slack.com/services/..."
+
+# Auth — default expects keys from studio.reducto.ai or a Replicated license.
+# For fully network-isolated smoke tests, flip to true to skip auth entirely.
+# See docs/operations/auth.md.
+# disable_auth = false
+
+# Optional — shown with defaults
+# region                     = "us-east-1"
+# cluster_name               = "reducto-ai"
+# vpc_cidr                   = "10.125.0.0/16"
+# reducto_helm_chart_version = null  # null → use version in helm/reducto-values/CHART_VERSION
+
+# Managed Valkey/Redis for the new Reducto architecture and other Redis-backed
+# features (off for the chart 1.12.25 baseline). Production defaults use TLS, encryption at rest,
+# private subnets, one replica, and seven days of snapshots.
+# enable_elasticache = true
+
+# Set only while adopting legacy AWS state, whose RDS Proxy security group has
+# this fixed name. Leave null for new consolidated deployments.
+# rds_proxy_security_group_name = "rds_proxy"
+
+# Customer/account customization: pass tags required at resource creation by
+# the target organization's SCP or internal policy. These example keys are not
+# module requirements.
+# tags = {
+#   "environment"         = "dev"
+#   "data-classification" = "internal"
+# }
+
+# Optional managed TLS. The default is false; when enabled, provide a scoped
+# Cloudflare DNS01 token and use a hostname in the Cloudflare-managed zone.
+# enable_cert_manager  = true
+# cloudflare_api_token = "your-cloudflare-dns01-token"
+
+# Optional public EKS API bootstrap. The default is private-only. If enabled,
+# replace this example CIDR with the operator/VPN egress range.
+# cluster_endpoint_public_access = true
+# cluster_endpoint_public_access_cidrs = ["203.0.113.0/24"]
+
+# Observability
+# datadog_api_key = ""
+# datadog_site    = "us3.datadoghq.com"
+
+# GPU / vLLM (off by default)
+# enable_nvidia_device_plugin  = false
+# enable_gpu_managed_node_group = false
+# enable_vllm_stack             = false
+# vllm_stack_hf_token           = ""
+
+# OpenTelemetry (off by default)
+# enable_otel_collector = false
+# otel_host             = ""
+# otel_auth_token       = ""
+# otel_datadog_api_key  = ""
+
+# Agent-service sandbox (off by default): gVisor sandbox nodes from the
+# internal sandbox AMI, VPC CNI NetworkPolicy enforcement (enforces EVERY
+# NetworkPolicy in the cluster), and the agent-sandbox controller with a
+# zero-egress namespace. No cluster replacement. The application settings go
+# in a values file listed in reducto_extra_values_files. See docs/install/aws.md,
+# "Agent-service sandbox".
+# enable_agent_sandbox         = true
+# sandbox_ami_id               = "ami-0123456789abcdef0"
+# sandbox_node_provisioner     = "karpenter"  # or "managed_node_group"
+# sandbox_managed_node_group   = { instance_types = ["m7i.2xlarge"], min_size = 2, max_size = 2, desired_size = 2 }  # fixed size
+# sandbox_ami_kms_key_arn      = "arn:aws:kms:..."  # managed_node_group with an AMI shared from another account
+# sandbox_runsc_path           = "/usr/local/bin/runsc"
+# enable_sandbox_node_firewall = true
+# agent_sandbox_warm_pool_size = 2

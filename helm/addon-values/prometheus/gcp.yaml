@@ -1,0 +1,18 @@
+---
+# GCP overlay for kube-prometheus-stack. GKE doesn't use worker-type=system
+# pinning — the cluster autoscaler handles system workload placement. Override
+# the base.yaml affinity so addons schedule on any node.
+
+alertmanager:
+  alertmanagerSpec:
+    affinity: null
+    tolerations: []
+
+prometheusOperator:
+  affinity: null
+  tolerations: []
+
+prometheus:
+  prometheusSpec:
+    affinity: null
+    tolerations: []

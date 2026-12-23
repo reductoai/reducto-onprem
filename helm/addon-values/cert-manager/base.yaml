@@ -1,0 +1,43 @@
+---
+crds:
+  enabled: true
+  keep: false
+
+ingressShim:
+  defaultIssuerGroup: cert-manager.io
+  defaultIssuerKind: ClusterIssuer
+  defaultIssuerName: letsencrypt-prod
+
+replicaCount: 2
+
+podDisruptionBudget:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 128Mi
+  limits:
+    memory: 128Mi
+
+cainjector:
+  replicaCount: 2
+  podDisruptionBudget:
+    enabled: true
+  resources:
+    requests:
+      cpu: 10m
+      memory: 200Mi
+    limits:
+      memory: 200Mi
+
+webhook:
+  replicaCount: 2
+  podDisruptionBudget:
+    enabled: true
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 32Mi

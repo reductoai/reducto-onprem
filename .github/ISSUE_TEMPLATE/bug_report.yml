@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a bug in the Terraform modules, Helm values, or migration scripts.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud / deployment path
+      options:
+        - AWS (EKS)
+        - GCP (GKE)
+        - Azure (AKS)
+        - BYO Kubernetes (Helm only)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Installer release tag and chart version
+      placeholder: "e.g. v0.1.0 / chart 1.12.25"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the command you ran, expected behavior, and sanitized error output (no secrets or credentials).
+    validations:
+      required: true

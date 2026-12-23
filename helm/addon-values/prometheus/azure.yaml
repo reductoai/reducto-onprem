@@ -1,0 +1,3 @@
+---
+# AKS has a dedicated, tainted system pool labelled worker-type=system. Keep
+# the observability stack there, matching the AWS placement policy.

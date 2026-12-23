@@ -1,0 +1,62 @@
+# Terraform
+**/.terraform/
+# Dependency lockfiles are committed for reproducible installer releases.
+# Shared child modules do not have independent provider selections.
+terraform/shared/**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+*.plan
+plan.out
+*.tfvars
+!**/terraform.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Backend files (customer-provided)
+**/backend.tf
+!**/backend.tf.example
+
+# MkDocs
+site/
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (for commitlint)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets / local-only
+.env
+.env.*
+!.env.example
+
+# Authenticated Reducto chart pulls are local validation artifacts and can
+# contain customer/license defaults. Never commit them.
+reducto-*.tgz
+
+# Local benchmark evidence can contain transient metadata and must never be
+# staged. Keep it in the working tree, outside published installer branches.
+/runs/
+/users/
+
+# Claude Code local state — per-file rules live in .claude/.gitignore so that
+# team-shared config (agents, skills, commands, hooks, settings.json) is tracked.

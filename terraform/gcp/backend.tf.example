@@ -1,0 +1,10 @@
+# Copy to backend.tf and edit to match your state bucket.
+# Leaving this unconfigured results in local-only terraform.tfstate, which is
+# fine for test runs but unsafe for any shared/production deployment.
+
+terraform {
+  backend "gcs" {
+    bucket = "reducto-tfstate-CHANGEME"
+    prefix = "terraform/state"
+  }
+}

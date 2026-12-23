@@ -1,0 +1,46 @@
+typeface mono
+title GCP Architecture v4
+// Reducto target topology for the consolidated GCP installer.
+// The legacy worker is omitted from the active path.
+
+User [icon: user]
+
+GCP [icon: gcp] {
+  VPC [icon: gcp-vpc] {
+    Load Balancer [icon: gcp-cloud-load-balancing]
+
+    GKE Cluster [icon: gcp-kubernetes-engine] {
+      Reducto Namespace [icon: namespace] {
+        Reducto HTTP [icon: package]
+        Reducto Workers [icon: package]
+      }
+
+      GPU Nodes [icon: server] {
+        GPU Inference Service [icon: server]
+      }
+
+      KEDA [icon: server]
+      GKE Cluster Autoscaler [icon: server]
+      Ingress Nginx [icon: nginx]
+    }
+
+    Cloud SQL [icon: gcp-cloud-sql]
+    Memorystore [icon: gcp-memorystore]
+  }
+
+  GCS [icon: gcp-cloud-storage]
+  Cloud Vision [icon: gcp-cloud-vision-api]
+  Vertex AI [icon: gcp-vertexai]
+}
+
+User > Load Balancer
+Load Balancer > Ingress Nginx
+Ingress Nginx > Reducto HTTP
+Reducto HTTP > KEDA: metrics
+KEDA > Reducto Workers: scaling
+Reducto Namespace > Memorystore
+Reducto Namespace > Cloud SQL
+Reducto Namespace > GCS
+Reducto Namespace --> GPU Inference Service: GPU model inference
+Reducto Workers > Cloud Vision
+Reducto Workers > Vertex AI

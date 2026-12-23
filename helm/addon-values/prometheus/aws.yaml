@@ -1,0 +1,3 @@
+---
+# AWS overlay for kube-prometheus-stack. Currently empty because the base
+# values retain AWS system-node affinity; the GCP overlay removes it.

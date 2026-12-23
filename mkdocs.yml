@@ -1,0 +1,93 @@
+site_name: Reducto on-prem
+site_description: Deploy Reducto in your own cloud account via Terraform + Helm
+site_url: https://reductoai.github.io/reducto-onprem/
+repo_url: https://github.com/reductoai/reducto-onprem
+repo_name: reductoai/reducto-onprem
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+  - git-revision-date-localized:
+      enable_creation_date: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Install:
+      - GCP: install/gcp.md
+      - AWS: install/aws.md
+      - Azure: install/azure.md
+      - Bring your own cluster: install/byo-cluster.md
+  - Architecture: architecture.md
+  - Reducto architecture diagrams: architecture-diagrams.md
+  - Cloud feature parity: feature-parity.md
+  - Migrate from legacy repos:
+      - Migration guide: migrate-from-legacy.md
+      - Legacy parity map: legacy-parity.md
+  - Operations:
+      - Authentication: operations/auth.md
+      - Customizing: operations/customizing.md
+      - DNS: operations/dns.md
+      - Observability: operations/observability.md
+      - GPU & vLLM: operations/gpu-and-vllm.md
+      - Backups: operations/backups.md
+  - Upgrade: upgrade.md
+  - Reference:
+      - Terraform (GCP): reference/terraform-gcp.md
+      - Terraform (AWS): reference/terraform-aws.md
+      - Terraform (Azure infrastructure): reference/terraform-azure-infrastructure.md
+      - Terraform (Azure platform): reference/terraform-azure-platform.md
+      - Agent sandbox: reference/agent-sandbox.md
+      - Validation and CI: reference/validation.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/reductoai
+    - icon: fontawesome/solid/globe
+      link: https://reducto.ai

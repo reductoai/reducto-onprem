@@ -1,0 +1,79 @@
+# Required
+project_id                 = "your-gcp-project"
+reducto_host               = "reducto.yourdomain.com"
+reducto_helm_repo_username = "your-registry-username"
+reducto_helm_repo_password = "your-registry-password"
+
+# Auth — default expects keys from studio.reducto.ai or a Replicated license.
+# For fully network-isolated smoke tests, flip to true to skip auth entirely.
+# See docs/operations/auth.md.
+# disable_auth = false
+
+# Optional managed TLS. The default is false; when enabled, provide a scoped
+# Cloudflare DNS01 token and use a hostname in the Cloudflare-managed zone.
+# enable_cert_manager  = true
+# cloudflare_api_token = "your-cloudflare-dns01-token"
+
+# Required when enable_prometheus is true (default true)
+slack_webhook_url = "https://hooks.slack.com/services/..."
+
+# Optional — shown with defaults
+# region                     = "us-west1"
+# cluster_name               = "reducto-cluster"
+# reducto_helm_chart_version = null  # null → use version in helm/reducto-values/CHART_VERSION
+# reducto_extra_values_files = ["/absolute/path/to/new-architecture-values.yaml"]
+# deletion_protection        = true
+# database_password          = null  # set only to preserve an existing legacy credential during migration
+
+# Private, authenticated, TLS-enabled Memorystore for Redis (off by default).
+# enable_managed_redis         = true
+# managed_redis_tier           = "STANDARD_HA"
+# managed_redis_memory_size_gb = 5
+# managed_redis_version        = "REDIS_7_2"
+
+# Restrict control-plane access to your office/VPN egress.
+# control_plane_allowed_cidrs = ["203.0.113.0/24"]
+
+# Datadog is optional — leave empty to skip the install.
+# datadog_api_key = ""
+# datadog_site    = "us3.datadoghq.com"
+
+# Ingress / TLS / Prometheus toggles. Native GKE internal ingress is the
+# default; enable ingress-nginx only when the controller migration is intended.
+# enable_ingress_nginx = false
+# enable_cert_manager  = false
+# enable_prometheus    = true
+
+# OpenTelemetry (off by default)
+# enable_otel_collector = false
+# otel_host             = ""
+# otel_auth_token       = ""
+# otel_datadog_api_key  = ""
+
+# Agent-service sandbox (off by default): a GKE Sandbox (gVisor) node
+# pool, a VPC firewall deny for its pod range, and the agent-sandbox controller.
+# Requires Dataplane V2, which GKE sets only at cluster creation: on an
+# existing cluster created without it, enable_dataplane_v2 REPLACES the cluster.
+# The application settings go in a values file listed in
+# reducto_extra_values_files. See docs/install/gcp.md, "Agent-service sandbox".
+# enable_dataplane_v2          = true
+# enable_agent_sandbox         = true
+# agent_sandbox_machine_type   = "n2-standard-8"
+# agent_sandbox_min_node_count = 1  # per zone
+# agent_sandbox_max_node_count = 3  # per zone
+# agent_sandbox_pods_cidr      = "10.135.0.0/20"
+# agent_sandbox_warm_pool_size = 2
+# agent_sandbox_keep_pods_range = true  # set with enable_agent_sandbox = false when turning the sandbox off
+
+# GPU + vLLM (off by default). For vLLM with H100:
+#   gpu_machine_type      = "a3-highgpu-8g"
+#   gpu_accelerator_type  = "nvidia-h100-80gb"
+#   gpu_arch              = "NVIDIAH100"
+# enable_gpu_node_pool         = false
+# gpu_machine_type             = "g2-standard-12"
+# gpu_accelerator_type         = "nvidia-l4"
+# gpu_accelerator_count        = 1
+# gpu_arch                     = "NVIDIAL4"
+# enable_nvidia_device_plugin  = false
+# enable_vllm_stack            = false
+# vllm_stack_hf_token          = ""

@@ -1,0 +1,4 @@
+---
+# GCP doesn't pin KEDA to a specific node pool — it runs on whatever's
+# scheduled first. This file exists so that CI's matrix can always pass
+# (base + cloud overlay) without a second file per cloud being optional.

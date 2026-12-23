@@ -1,0 +1,4 @@
+-r requirements-docs.txt
+pre-commit==4.2.0
+PyYAML==6.0.2
+python-hcl2==8.2.0

@@ -1,0 +1,221 @@
+---
+# Reducto on-prem — primary Helm values.
+#
+# This is THE customer-facing values file. Edit it in your fork (or copy it
+# and pass to `helm install -f`) to customize the deployment.
+#
+# Chart version this file is tested against is pinned in ./CHART_VERSION.
+# CI renders this file against that chart version on every PR; drift between
+# the keys here and the chart schema fails the build.
+#
+# How this file is used
+# =====================
+#
+# Bring-your-own-cluster (pure helm install):
+#   helm install reducto oci://registry.reducto.ai/reducto-api/reducto \
+#       --version $(cat helm/reducto-values/CHART_VERSION) \
+#       -f helm/reducto-values/values.yaml \
+#       --set ingress.host=... \
+#       --set env.DATABASE_URL=... \
+#       --set env.BUCKET=...
+#
+# Turnkey (terraform/gcp or terraform/aws):
+#     values from this file
+#   + helm/reducto-values/<cloud>.yaml   (internal overlay — cloud LB,
+#                                         ingress annotations, etc.)
+#   + TF-computed block (ingress.host, env vars, cloud creds)
+#
+# TF-computed fields — don't bother setting these in a fork, they get overridden
+# ==============================================================================
+#   ingress.host                                     ← var.reducto_host
+#   env.DATABASE_URL                                 ← Postgres URL TF wires up
+#   env.BUCKET                                       ← object storage bucket
+#   env.SKIP_AUTH                                    ← var.disable_auth
+#   env.GCP_*                                        ← project / HMAC / SA key
+#   serviceAccount.annotations.eks.amazonaws.com/role-arn   ← AWS IRSA role
+#
+# For the full list of chart knobs run:
+#   helm show values oci://registry.reducto.ai/reducto-api/reducto \
+#       --version $(cat helm/reducto-values/CHART_VERSION)
+
+# Keep the portable/on-prem default safe for dual-stack clusters. Chart 1.12+
+# otherwise suppresses AAAA lookups by default as an IPv4 DNS optimization.
+dnsConfigNoAAAA: false
+
+# Chart 1.12.18+ only accepts a boolean here. `true` lets the chart pick by
+# Kubernetes version: PreferSameZone on >=1.34, PreferClose on 1.30-1.33
+# (which covers AKS 1.33), and nothing on older clusters.
+setTrafficDistribution: true
+
+#
+# Image — override for air-gapped / proxy deployments.
+# image.tag defaults to the chart's appVersion; leave unset unless pinning.
+#
+# image:
+#   repository: proxy.reducto.ai/proxy/reducto-api/731106932034.dkr.ecr.us-west-2.amazonaws.com/reducto-api
+#   pullPolicy: Always
+#   pullSecretName: ""
+#   tag: ""
+
+#
+# Ingress — className + annotations come from the cloud overlay
+# (helm/reducto-values/{aws,gcp}.yaml). Host is TF-computed.
+#
+ingress:
+  enabled: true
+  tls:
+    enabled: true
+
+#
+# Service account — IRSA role-arn is TF-computed on AWS; workload identity on
+# GCP is bound via the k8s SA name alone, so annotations stay empty there.
+#
+serviceAccount:
+  create: true
+  annotations: {}
+
+#
+# KEDA-backed worker autoscaling. Disable only if running your own autoscaler.
+#
+keda:
+  enabled: true
+
+#
+# Reducto HTTP pods — request path. Tune replicaCount + resources for your
+# expected QPS. maxSurge/maxUnavailable govern rolling updates; the long
+# terminationGracePeriodSeconds lets in-flight parse jobs drain.
+#
+http:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: "4"
+      memory: 5Gi
+    limits:
+      memory: 5Gi
+  maxSurge: 100%
+  maxUnavailable: 0
+  terminationGracePeriodSeconds: 300
+  preStopSleepSec: 30
+  podDisruptionBudget:
+    enabled: true
+  nodeSelector:
+    kubernetes.io/arch: amd64
+  tolerations: []
+  podLabels: {}
+  podAnnotations: {}
+  service:
+    annotations: {}
+
+#
+# Reducto workers — parse pipeline. Prefer kedaScaler (autoscale on queue
+# depth) over a fixed replicaCount. priorityCount > 0 reserves N workers for
+# high-priority jobs.
+#
+worker:
+  kedaScaler: true
+  scaling:
+    minReplicaCount: 2
+    maxReplicaCount: 10
+    queueLengthMultiplier: 1.5
+  priorityCount: 0
+  resources:
+    requests:
+      cpu: "8"
+      memory: 10Gi
+  podDisruptionBudget:
+    enabled: true
+  nodeSelector:
+    kubernetes.io/arch: amd64
+  tolerations: []
+  podLabels: {}
+  podAnnotations: {}
+
+#
+# GPU OCR pods — off by default. Requires a GPU node pool + NVIDIA device
+# plugin. Toggle on with enable_gpu_node_pool (GCP) / enable_gpu_managed_node_group (AWS).
+#
+# The chart's default GPU tag ({chart-version}-gpu) is never published; the
+# GPU OCR image is the Chainguard build, tagged v{chart-version}-cg-gpu. Keep
+# this tag in step with CHART_VERSION. The Chainguard image runs as non-root on
+# port 8888, so gpuOcr.port must stay 8888.
+gpuOcrImage:
+  tag: "v1.12.25-cg-gpu"
+gpuOcr:
+  enabled: false
+  port: 8888
+  # Gate readiness on /ready, which only passes once the OCR models are loaded
+  # on the GPU. Requires a 1.12.18+ image.
+  startupProbe:
+    enabled: true
+  readinessProbe:
+    enabled: true
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: "14"
+      memory: 24Gi
+    limits:
+      nvidia.com/gpu: "1"
+  podDisruptionBudget:
+    enabled: true
+  tolerations: []
+  nodeSelector:
+    kubernetes.io/arch: amd64
+
+gpuWorker:
+  enabled: false
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
+
+#
+# Prometheus ServiceMonitor — enabled by the cloud overlay when kube-prometheus
+# is installed. Off by default so BYO-cluster installs without Prometheus don't
+# error on the unknown CRD.
+#
+serviceMonitor:
+  enabled: false
+  interval: 30s
+
+# Built-in observability (ClickStack) — ClickHouse + OTEL collector for
+# logs/traces/metrics, ON by default. HyperDX (the dashboard UI) and its
+# MongoDB backing store are OFF: this is ClickHouse-only, queried directly
+# (e.g. kubectl port-forward + SQL, or point your own tooling at it) rather
+# than through a bundled dashboard.
+
+clickstack:
+  enabled: true
+  otel:
+    # Bundled OTEL collector, wired to write straight into the ClickHouse
+    # below. Off by default in the upstream chart -- on here since this is
+    # the whole point of enabling clickstack for on-prem.
+    enabled: true
+  mongodb:
+    enabled: false
+  hyperdx:
+    # Quoted "0" is required: the chart's own
+    # `replicas: {{ .Values.hyperdx.replicas | default 1 }}` treats a bare
+    # integer 0 as Sprig's zero-value and silently falls back to 1.
+    replicas: "0"
+
+#
+# Application env. Populated by Terraform (DATABASE_URL, BUCKET, GCP_*/IRSA,
+# SKIP_AUTH). Add your own passthrough env here.
+#
+# env:
+#   CUSTOM_VAR: "value"
+envFrom: []
+
+#
+# Optional: mount an auth secret from a pre-created Kubernetes Secret instead
+# of relying on the chart's default auth flow. See docs/operations/auth.md.
+#
+auth:
+  secretPath:
+    enabled: false
+    createSecret: false
+    secretName: "reducto-auth-secret"
+    mountPath: "/etc/auth"
+    filename: "secret"
