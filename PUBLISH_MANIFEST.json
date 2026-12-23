@@ -11,11 +11,11 @@
     ".gitignore": "0d463f1df9ebf00e919d5961daf100c1ae4f41caee5fa81a24a97bfe4dc6070d",
     ".pre-commit-config.yaml": "32c2813e7973e6b549a4e2495cba6f1804a63576aee9dfb2569fee846dc27494",
     ".yamllint.yaml": "de86dafbc2a4306be0671067bddb47a0c60b1b606732c3c008e193d9e075d6e5",
-    "CHANGELOG.md": "ea285f56181e8582284eb559af3d933819f96131d62cb79766a2e90859f8a18a",
+    "CHANGELOG.md": "bf44ffd760a39f03ce7ff56e4fcbeb8557f39fd201f56817d207e8e2ca5ab2bf",
     "CONTRIBUTING.md": "f5fb5d867a55fce48ece51acdde43f6182cd3b6665d04e162eb82809ab571983",
     "LICENSE": "c40bb264cac3628c7c8c2575bc1903e29a9d23a13558b0f2e1d19ff1f7440569",
     "Makefile": "eff404afaed179abd08116bd522b1bd3531c0b30eda75c843e4eaffad18c1ed4",
-    "README.md": "ce404b0e16eaff060ade907f36919e6711563a2ac766bf309de3dbafb80a1068",
+    "README.md": "126dcab2b8903a89076f559a32aefa580d59be90f43f42c907a756bb7c20b2af",
     "SECURITY.md": "85b6fd619caf32b4a0576504b9ecbf7e62beb3fbd0a3c6e34792d947d3c8576b",
     "commitlint.config.mjs": "f677d882a2dea12cfb06b480d72c6106c63de146f6d5d43088a5210100230300",
     "docs/architecture-diagrams.md": "3b7caba61e45d2088e42afd6f98fcff7d517dcc34f8d774b0ab635d1183058ae",
@@ -254,7 +254,7 @@
     "CONTRIBUTING.md",
     "SECURITY.md"
   ],
-  "source_ref": "refs/tags/v0.1.0",
-  "source_sha": "c2f8e8bada59f3dbe385eff3c351bda7b412a446",
-  "version": "v0.1.0"
+  "source_ref": "refs/tags/v0.1.1",
+  "source_sha": "c567be27fbed6346bf85bdb806a6f6abe0669f60",
+  "version": "v0.1.1"
 }

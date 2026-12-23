@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/reductoai/reducto-onprem/compare/v0.1.0...v0.1.1) (2026-12-23)
+
+
+### Documentation
+
+* make top-level README cloud-agnostic and link per-cloud install guides
+
 ## 0.1.0 (2026-12-22)
 
 
